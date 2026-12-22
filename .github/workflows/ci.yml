@@ -219,6 +219,7 @@ jobs:
           path: dist
 
   macos:
+    if: false
     runs-on: ${{ matrix.platform.runner }}
     needs: [test, lint]
     strategy:
