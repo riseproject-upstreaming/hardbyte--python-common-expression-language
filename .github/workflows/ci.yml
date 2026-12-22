@@ -138,17 +138,7 @@ jobs:
       matrix:
         platform:
           - runner: ubuntu-latest
-            target: x86_64
-          - runner: ubuntu-latest
-            target: x86
-          - runner: ubuntu-latest
-            target: aarch64
-          - runner: ubuntu-latest
-            target: armv7
-          - runner: ubuntu-latest
-            target: s390x
-          - runner: ubuntu-latest
-            target: ppc64le
+            target: riscv64
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -158,7 +148,7 @@ jobs:
         uses: PyO3/maturin-action@v1
         with:
           target: ${{ matrix.platform.target }}
-          args: --release --out dist --find-interpreter
+          args: --release --out dist ${{ matrix.platform.target == 'riscv64' && '-i python3.11 python3.12 python3.13 python3.14 python3.15 python3.14t python3.15t pypy3.11' || '--find-interpreter' }}
           sccache: 'true'
           manylinux: auto
       - name: Upload wheels
@@ -217,6 +207,7 @@ jobs:
           path: dist
 
   macos:
+    if: false
     runs-on: ${{ matrix.platform.runner }}
     needs: [test, lint]
     strategy:
