@@ -138,12 +138,6 @@ jobs:
       matrix:
         platform:
           - runner: ubuntu-latest
-            target: armv7
-          - runner: ubuntu-latest
-            target: s390x
-          - runner: ubuntu-latest
-            target: ppc64le
-          - runner: ubuntu-latest
             target: riscv64
     steps:
       - uses: actions/checkout@v7
