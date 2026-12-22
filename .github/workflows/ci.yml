@@ -148,7 +148,7 @@ jobs:
         uses: PyO3/maturin-action@v1
         with:
           target: ${{ matrix.platform.target }}
-          args: --release --out dist --find-interpreter
+          args: --release --out dist ${{ matrix.platform.target == 'riscv64' && '-i python3.11 python3.12 python3.13 python3.14 python3.15 python3.14t python3.15t pypy3.11' || '--find-interpreter' }}
           sccache: 'true'
           manylinux: auto
       - name: Upload wheels
